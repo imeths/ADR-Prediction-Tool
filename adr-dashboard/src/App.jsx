@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js'; // RE-INTRODUCED: Standard import, expected to work in Vite environment
 
 // --- Icon Imports ---
 import {
@@ -32,7 +32,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 let supabase = null;
 let isConfigured = false;
 
-// Initialize Supabase Client (Simplified and corrected logic)
+// Initialize Supabase Client (Standard logic using imported createClient)
 if (typeof createClient !== 'undefined' && SUPABASE_URL && SUPABASE_ANON_KEY) {
     if (SUPABASE_URL.startsWith("http")) { 
         try {
@@ -185,7 +185,6 @@ const useAuth = () => {
         console.log("AUTH: Starting auth listener..."); // DEBUG
 
         // Listener for authentication state changes
-        // FIX: Destructure the subscription object correctly.
         const { data: { subscription } } = supabaseClient.auth.onAuthStateChange(
             (event, session) => {
                 console.log("AUTH EVENT:", event); // <<< CRITICAL DEBUG LOG
@@ -209,7 +208,7 @@ const useAuth = () => {
             }
         );
 
-        // FIX: The cleanup function uses the subscription.unsubscribe() method
+        // The cleanup function uses the subscription.unsubscribe() method
         return () => {
             if (subscription && typeof subscription.unsubscribe === 'function') {
                 subscription.unsubscribe();
@@ -338,7 +337,7 @@ const LoginScreen = ({ onGoogleLogin, onManualLogin, onManualSignUp, authError }
             <div className="text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start space-x-2 text-blue-600">
                   <BrainCircuit className="w-10 h-10" />
-                  <span className="text-2xl font-bold text-slate-800">PharmaSense</span>
+                  <span className="text-2xl font-bold text-slate-800">ADR Tool</span>
               </div>
               <h2 className="mt-8 text-3xl font-bold tracking-tight text-slate-900">
                 {isSignUp ? "Create an account" : "Welcome back"}
@@ -528,7 +527,7 @@ const LoginScreen = ({ onGoogleLogin, onManualLogin, onManualSignUp, authError }
           <div className="flex items-center justify-between px-2">
             <div className="flex items-center space-x-2">
               <BrainCircuit className="w-8 h-8 text-blue-600" />
-              <span className="text-xl font-bold text-slate-800">PharmaSense</span>
+              <span className="text-xl font-bold text-slate-800">ADR Tool</span>
             </div>
             <button onClick={onToggleSidebar} className="p-1 text-slate-400 rounded-md md:hidden hover:text-slate-600">
               <X className="w-6 h-6" />
@@ -1034,7 +1033,7 @@ const LoginScreen = ({ onGoogleLogin, onManualLogin, onManualSignUp, authError }
             <button onClick={toggleSidebar} className="text-slate-500 hover:text-slate-700">
               <Menu className="w-6 h-6" />
             </button>
-            <h1 className="text-lg font-bold text-slate-800">PharmaSense</h1>
+            <h1 className="text-lg font-bold text-slate-800">ADR Tool</h1>
             {user.photoURL ? (
                 <img src={user.photoURL} alt="User" className="w-8 h-8 rounded-full" />
             ) : (
